@@ -9,6 +9,8 @@ Type in your language, get it rewritten right where you type. A small Windows tr
 Portuguese or in English in any app, pause, and a bubble under the text cursor offers it in clean English, in a few
 tones. Pick one with a key and it replaces what you typed. AIR for short.
 
+<a href="https://apps.microsoft.com/detail/9pc04775lgm1?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" /></a>
+
 It runs locally by default: an open model (Qwen2.5 7B) inside AIR itself, on your PC, downloaded once on the first
 start, or taken from [Ollama](https://ollama.com) when Ollama already has it. Ollama is a second engine, and Claude
 through the Anthropic API a third, for when you would rather not run a model yourself (no video card, for one); the
