@@ -11,10 +11,8 @@ tones. Pick one with a key and it replaces what you typed. AIR for short.
 
 <a href="https://apps.microsoft.com/detail/9pc04775lgm1?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" /></a>
 
-It runs locally by default: an open model (Qwen2.5 7B) inside AIR itself, on your PC, downloaded once on the first
-start, or taken from [Ollama](https://ollama.com) when Ollama already has it. Ollama is a second engine, and Claude
-through the Anthropic API a third, for when you would rather not run a model yourself (no video card, for one); the
-Claude engine is [not validated yet](TODO.md#not-validated-yet): it was tested only against a fake Anthropic API.
+By default the model runs on your PC (Qwen2.5 7B, downloaded once), so what you type stays there.
+Ollama and Claude are the other two [engines](#engines).
 
 [![CI](https://github.com/rbritta/ai-inline-rewrite/actions/workflows/ci.yml/badge.svg)](https://github.com/rbritta/ai-inline-rewrite/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/rbritta/ai-inline-rewrite?sort=semver&color=0284c7)](https://github.com/rbritta/ai-inline-rewrite/releases/latest)
@@ -42,7 +40,7 @@ sentence you are typing and writes it again in English, once per tone:
   need to talk about the deadline tomorrow", or "we need to talk about the deadline tomorrow" in Concise.
 - **English is corrected**, and the bubble shows exactly what changed: struck-through red for the words that go,
   green for the ones that come in.
-- **Your shape is kept.** The version ends with the punctuation you typed (or none) and starts with the case you
+- **Your punctuation and capitalization are kept.** The version ends with the punctuation you typed (or none) and starts with the case you
   typed, so it drops into your text as if you had written it.
 
 Then tap the **AIR key** (Right Ctrl, alone) and pick a version: it replaces your sentence in place. Or ignore it
@@ -60,14 +58,14 @@ AIR asks a language model for each version, through one of three engines:
 |---|---|---|---|
 | Where the model runs | inside AIR, on your PC: Qwen2.5 7B Instruct (Apache 2.0), through llama.cpp | in Ollama, on your PC: `qwen2.5:7b`, the same model | at Anthropic: Claude Haiku 5.5 by default |
 | You need | nothing more: the model downloads once from the settings (4.7 GB), or comes from Ollama's copy | Ollama and the model (a 4.7 GB download) | internet and an Anthropic API key |
-| On the [reference machine](docs/ENGINES.md#reference-machine) | 4.6 GiB of video memory; a median of 0.44 s per version on its GPU (Vulkan) | 4.6 GiB of video memory; a median of 0.13 s per version on its GPU, 2.1 s on 8 CPU threads | not measured: live calls are [not validated yet](TODO.md#not-validated-yet) |
+| On the [reference machine](docs/ENGINES.md#reference-machine) | 4.6 GiB of video memory; a median of 0.44 s per version on its GPU (Vulkan) | 4.6 GiB of video memory; a median of 0.13 s per version on its GPU, 4.0 s on the CPU only | not measured: live calls are [not validated yet](TODO.md#not-validated-yet) |
 | Cost | free; the model holds memory while loaded | free; the same | billed per token by Anthropic ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)) |
 | Your sentence | stays on your PC | stays on your PC | goes to Anthropic's API |
 
 [docs/ENGINES.md](docs/ENGINES.md) has the reference machine and what was measured on it (memory, speed, three other
 Ollama models), how long Ollama keeps the model loaded and how to free it, the Claude models and setup, other
 backends, Docker, and the platforms. The Claude engine was tested only against a fake Anthropic API so far.
-[docs/MODELS.md](docs/MODELS.md) compares eight Ollama models: quality judged blind, speed, size and license.
+[docs/MODELS.md](docs/MODELS.md) compares eight Ollama models: quality judged blind by one AI model, speed, size and license.
 
 ## Install
 
@@ -249,7 +247,7 @@ The numbers below come from the [reference machine](docs/ENGINES.md#reference-ma
 GPU, a 24-core desktop CPU, 64 GB of RAM). Other GPUs, CPU-only laptops and Windows 10 were
 [not tested yet](TODO.md#not-validated-yet).
 
-- **Built-in on the GPU** (Vulkan): a median of 0.45 s per version; loading the model into the GPU takes about 3 s,
+- **Built-in on the GPU** (Vulkan): a median of 0.44 s per version; loading the model into the GPU takes about 3 s,
   once.
 - **Ollama on the GPU**: the ten sample sentences through all five tones, 50 versions one at a time, took 6.3 s, a
   median of 0.13 s each.
@@ -324,6 +322,11 @@ tools/                            ToneCheck, the desktop smoke test, make_logo.p
                                   coverage for CI
 design/experience.html            the HTML mockup the app follows
 ```
+
+## Background
+
+AIR was made for its author's own work, writing English every day as a second language. It has been on the
+Microsoft Store since version 0.3.0, in November 2026.
 
 ## Contributing
 
